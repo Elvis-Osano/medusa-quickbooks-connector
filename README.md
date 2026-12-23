@@ -4,34 +4,21 @@ Medusa v2 plugin that connects a Medusa store to QuickBooks Online. It synchroni
 
 ## Compatibility
 
-This plugin targets Medusa `2.25.0`.
+This plugin has been tested with Medusa `2.23` and later.
 
 ## Installation
 
-Install the package in your Medusa application:
+Clone the repository, then build and install it as described in [Local plugin development](#local-plugin-development).
 
 ```bash
-yarn add medusa-quickbook-connector
+git clone https://github.com/Elvis-Osano/medusa-quickbook-connector.git
 ```
 
 Register the plugin in `medusa-config.ts`. Registering it also registers the QuickBooks module.
 
 ```ts
-import { defineConfig, loadEnv } from "@medusajs/framework/utils"
-
-loadEnv(process.env.NODE_ENV || "development", process.cwd())
-
 module.exports = defineConfig({
-  projectConfig: {
-    databaseUrl: process.env.DATABASE_URL,
-    http: {
-      storeCors: process.env.STORE_CORS!,
-      adminCors: process.env.ADMIN_CORS!,
-      authCors: process.env.AUTH_CORS!,
-      jwtSecret: process.env.JWT_SECRET,
-      cookieSecret: process.env.COOKIE_SECRET,
-    },
-  },
+  // ...
   plugins: [
     {
       resolve: "medusa-quickbook-connector",
